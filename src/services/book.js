@@ -16,7 +16,9 @@ export const getAll = (name = null, reading = null, finished = null) => {
     getBook = getBook.filter((book) => book.finished === !!+finished);
   }
 
-  return getBook;
+  return getBook.map((book) => {
+    return { id: book.id, name: book.name, publisher: book.publisher };
+  });
 };
 
 export const add = (data) => {
@@ -24,7 +26,7 @@ export const add = (data) => {
 
   const form = {
     id,
-    finished: false,
+    finished: data.pageCount === data.readPage,
     insertedAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     ...data,
@@ -47,6 +49,7 @@ export const updateData = (id, data) => {
 
   books.data[index] = {
     ...books.data[index],
+    finished: data.pageCount === data.readPage,
     ...data,
     updatedAt: new Date().toISOString(),
   };

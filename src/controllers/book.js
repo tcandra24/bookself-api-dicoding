@@ -7,7 +7,9 @@ export const index = (req, res) => {
 
   res.json({
     status: "success",
-    data: books,
+    data: {
+      books,
+    },
   });
 };
 
@@ -59,7 +61,7 @@ export const show = (req, res) => {
     });
   }
 
-  return res.status(201).json({
+  return res.status(200).json({
     status: "success",
     data: {
       book,
@@ -74,14 +76,14 @@ export const update = (req, res) => {
   if (!name) {
     return res.status(400).json({
       status: "fail",
-      message: "Gagal menambahkan buku. Mohon isi nama buku",
+      message: "Gagal memperbarui buku. Mohon isi nama buku",
     });
   }
 
   if (readPage > pageCount) {
     return res.status(400).json({
       status: "fail",
-      message: "Gagal menambahkan buku. readPage tidak boleh lebih besar dari pageCount",
+      message: "Gagal memperbarui buku. readPage tidak boleh lebih besar dari pageCount",
     });
   }
 
